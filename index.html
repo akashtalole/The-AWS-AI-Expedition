@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A hands-on expedition for building, attacking, and defending production-ready agentic AI systems on AWS.">
+  <meta name="theme-color" content="#07130f">
+  <meta property="og:title" content="The AWS AI Expedition">
+  <meta property="og:description" content="Build the agent. Break the assumptions. Defend every action.">
+  <meta property="og:type" content="website">
+  <title>The AWS AI Expedition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+  <header class="site-header" data-header>
+    <a class="brand" href="#top" aria-label="AWS AI Expedition home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 44 44" role="img">
+          <path d="M7 33 18 10l5 11 4-7 10 19H7Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="m14 33 7-6 4 3 4-4 5 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span><b>AWS AI</b><small>EXPEDITION</small></span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Primary navigation">
+      <a href="#why">Why</a>
+      <a href="#route">Route</a>
+      <a href="#field-kit">Field kit</a>
+      <a href="#risks">OWASP risks</a>
+    </nav>
+
+    <a class="button button-small header-cta" href="#start">Start expedition <span aria-hidden="true">↗</span></a>
+    <button class="menu-button" type="button" aria-label="Open navigation" aria-expanded="false" data-menu-button>
+      <span></span><span></span>
+    </button>
+
+    <nav class="mobile-nav" aria-label="Mobile navigation" data-mobile-nav>
+      <a href="#why">Why this workshop</a>
+      <a href="#route">Expedition route</a>
+      <a href="#field-kit">Field kit</a>
+      <a href="#risks">OWASP risks</a>
+      <a href="#start">Start expedition</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="topography topo-one" aria-hidden="true"></div>
+      <div class="topography topo-two" aria-hidden="true"></div>
+
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span></span> A hands-on agentic AI security workshop</p>
+        <h1>Build the agent.<br>Break the assumptions.<br><em>Defend every action.</em></h1>
+        <p class="hero-intro">A practical expedition from your first Amazon Bedrock agent to a secure, observable multi-agent system, mapped to the OWASP Top 10 for Agentic Applications.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#route">Explore the route <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="https://github.com/akashtalole/The-AWS-AI-Expedition" target="_blank" rel="noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal" aria-label="Expedition route preview">
+        <div class="coordinate coordinate-top">47.3769° N<br>SECURE BY DESIGN</div>
+        <div class="route-map">
+          <svg viewBox="0 0 560 620" aria-hidden="true">
+            <defs>
+              <linearGradient id="routeGradient" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0" stop-color="#ffb000"/>
+                <stop offset="1" stop-color="#f8f1dc"/>
+              </linearGradient>
+              <filter id="glow"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <path class="contour" d="M22 535c82-40 84-117 152-139s83 20 143-22 61-129 145-149 90-75 72-128"/>
+            <path class="contour contour-two" d="M5 568c107-32 98-128 172-149s94 15 154-32 53-129 133-146 108-85 81-171"/>
+            <path class="route-line route-line-shadow" d="M60 548C112 491 101 443 164 411S238 392 280 340 299 257 370 229 430 166 493 83"/>
+            <path class="route-line" d="M60 548C112 491 101 443 164 411S238 392 280 340 299 257 370 229 430 166 493 83"/>
+            <g class="route-point"><circle cx="60" cy="548" r="9"/><circle cx="60" cy="548" r="18" class="pulse"/></g>
+            <g class="route-point"><circle cx="164" cy="411" r="7"/></g>
+            <g class="route-point"><circle cx="280" cy="340" r="7"/></g>
+            <g class="route-point"><circle cx="370" cy="229" r="7"/></g>
+            <g class="route-point"><circle cx="493" cy="83" r="10" filter="url(#glow)"/></g>
+            <text x="28" y="585">00 / TRAILHEAD</text>
+            <text x="175" y="395">02 / TOOL PASS</text>
+            <text x="382" y="213">04 / AGENT RIDGE</text>
+            <text x="422" y="58" class="summit-text">SUMMIT</text>
+          </svg>
+        </div>
+        <div class="terminal-card">
+          <div class="terminal-top"><span></span><span></span><span></span><b>expedition.log</b></div>
+          <code><i>$</i> expedition status<br><span>✓ identity scoped</span><br><span>✓ guardrail active</span><br><span>✓ trace captured</span><br><strong>READY FOR ASCENT_</strong></code>
+        </div>
+        <div class="coordinate coordinate-bottom">10 RISKS MAPPED<br>06 CHECKPOINTS</div>
+      </div>
+
+      <div class="hero-stats reveal" aria-label="Workshop summary">
+        <div><strong>06</strong><span>Checkpoints</span></div>
+        <div><strong>10</strong><span>OWASP risks</span></div>
+        <div><strong>01</strong><span>Production path</span></div>
+        <p>Scroll to begin <span aria-hidden="true">↓</span></p>
+      </div>
+    </section>
+
+    <section class="section why" id="why">
+      <div class="section-heading reveal">
+        <p class="eyebrow dark"><span></span> Why this expedition</p>
+        <h2>Agents do more than answer.<br><em>They act.</em></h2>
+        <p>That changes the security boundary. Learn by tracing each decision from model response to real-world effect.</p>
+      </div>
+
+      <div class="principle-grid">
+        <article class="principle-card reveal">
+          <span class="card-number">01</span>
+          <div class="principle-icon" aria-hidden="true">⌁</div>
+          <h3>Learn by building</h3>
+          <p>Create a working agent before securing it. Every control is tied to behavior you can see and test.</p>
+          <span class="card-tag">HANDS-ON</span>
+        </article>
+        <article class="principle-card feature reveal">
+          <span class="card-number">02</span>
+          <div class="principle-icon" aria-hidden="true">◇</div>
+          <h3>Think in actions</h3>
+          <p>Follow identity, context, tools, memory, and outcomes across the full agent loop, not only the prompt.</p>
+          <span class="card-tag">AGENT-FIRST</span>
+        </article>
+        <article class="principle-card reveal">
+          <span class="card-number">03</span>
+          <div class="principle-icon" aria-hidden="true">◎</div>
+          <h3>Prove the defense</h3>
+          <p>Re-run each attack after remediation. Evidence, telemetry, and repeatable checks define completion.</p>
+          <span class="card-tag">VERIFIABLE</span>
+        </article>
+      </div>
+
+      <div class="method-strip reveal" aria-label="Workshop method">
+        <span>THE FIELD METHOD</span>
+        <ol>
+          <li><b>01</b> Build</li>
+          <li><b>02</b> Break</li>
+          <li><b>03</b> Defend</li>
+          <li><b>04</b> Prove</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section route-section" id="route">
+      <div class="route-header reveal">
+        <div>
+          <p class="eyebrow"><span></span> The expedition route</p>
+          <h2>Six checkpoints.<br>One secure system.</h2>
+        </div>
+        <p>Each checkpoint adds one production capability and tests the new attack surface it introduces. Complete them in order or use a camp as a focused lab.</p>
+      </div>
+
+      <div class="route-list">
+        <article class="camp-card reveal" data-camp="base">
+          <div class="camp-index"><span>00</span><i></i></div>
+          <div class="camp-title">
+            <p>TRAILHEAD · 45 MIN</p>
+            <h3>Base Camp</h3>
+            <span>Meet the agent loop</span>
+          </div>
+          <div class="camp-body">
+            <p>Build a small Bedrock-powered agent, connect one read-only tool, and capture its first trace.</p>
+            <ul><li>Amazon Bedrock</li><li>Strands Agents</li><li>Local tools</li></ul>
+          </div>
+          <div class="camp-risk"><span>FOUNDATION</span><b>Model → reason → act</b></div>
+          <button class="camp-toggle" type="button" aria-label="Show Base Camp details" aria-expanded="false"><span>+</span></button>
+          <div class="camp-details">
+            <p><b>Outcome:</b> A local agent with explicit instructions, one allow-listed tool, structured events, and a repeatable evaluation prompt.</p>
+          </div>
+        </article>
+
+        <article class="camp-card reveal" data-camp="identity">
+          <div class="camp-index"><span>01</span><i></i></div>
+          <div class="camp-title">
+            <p>CAMP · 75 MIN</p>
+            <h3>Identity Ridge</h3>
+            <span>Scope every credential</span>
+          </div>
+          <div class="camp-body">
+            <p>Replace shared secrets with workload identity and task-scoped permissions. Add approval for consequential actions.</p>
+            <ul><li>AWS IAM</li><li>STS</li><li>Secrets Manager</li></ul>
+          </div>
+          <div class="camp-risk"><span>OWASP</span><b>ASI03 · ASI09</b></div>
+          <button class="camp-toggle" type="button" aria-label="Show Identity Ridge details" aria-expanded="false"><span>+</span></button>
+          <div class="camp-details">
+            <p><b>Attack:</b> Attempt privilege expansion and deceptive approval. <b>Proof:</b> Denied calls are attributed to a principal and approval context.</p>
+          </div>
+        </article>
+
+        <article class="camp-card reveal" data-camp="tools">
+          <div class="camp-index"><span>02</span><i></i></div>
+          <div class="camp-title">
+            <p>CAMP · 90 MIN</p>
+            <h3>Tool Pass</h3>
+            <span>Constrain what agents can do</span>
+          </div>
+          <div class="camp-body">
+            <p>Design narrow tool contracts, validate inputs, isolate execution, and reject instructions hidden in tool output.</p>
+            <ul><li>AgentCore Gateway</li><li>Lambda</li><li>Guardrails</li></ul>
+          </div>
+          <div class="camp-risk"><span>OWASP</span><b>ASI01 · ASI02 · ASI05</b></div>
+          <button class="camp-toggle" type="button" aria-label="Show Tool Pass details" aria-expanded="false"><span>+</span></button>
+          <div class="camp-details">
+            <p><b>Attack:</b> Hijack the goal through untrusted content and malformed parameters. <b>Proof:</b> Policy blocks unsafe calls before execution.</p>
+          </div>
+        </article>
+
+        <article class="camp-card reveal" data-camp="memory">
+          <div class="camp-index"><span>03</span><i></i></div>
+          <div class="camp-title">
+            <p>CAMP · 75 MIN</p>
+            <h3>Memory Glacier</h3>
+            <span>Protect context over time</span>
+          </div>
+          <div class="camp-body">
+            <p>Separate tenant memory, track provenance, expire stale context, and prevent poisoned retrieval from steering future tasks.</p>
+            <ul><li>AgentCore Memory</li><li>Bedrock KB</li><li>AWS KMS</li></ul>
+          </div>
+          <div class="camp-risk"><span>OWASP</span><b>ASI04 · ASI06</b></div>
+          <button class="camp-toggle" type="button" aria-label="Show Memory Glacier details" aria-expanded="false"><span>+</span></button>
+          <div class="camp-details">
+            <p><b>Attack:</b> Plant persistent false context. <b>Proof:</b> Provenance, isolation, and retention rules keep the payload out of later sessions.</p>
+          </div>
+        </article>
+
+        <article class="camp-card reveal" data-camp="multi-agent">
+          <div class="camp-index"><span>04</span><i></i></div>
+          <div class="camp-title">
+            <p>CAMP · 90 MIN</p>
+            <h3>Agent Ridge</h3>
+            <span>Secure delegation and handoffs</span>
+          </div>
+          <div class="camp-body">
+            <p>Authenticate agent-to-agent messages, cap delegation depth, and contain failures before they cross system boundaries.</p>
+            <ul><li>AgentCore Runtime</li><li>EventBridge</li><li>Step Functions</li></ul>
+          </div>
+          <div class="camp-risk"><span>OWASP</span><b>ASI07 · ASI08 · ASI10</b></div>
+          <button class="camp-toggle" type="button" aria-label="Show Agent Ridge details" aria-expanded="false"><span>+</span></button>
+          <div class="camp-details">
+            <p><b>Attack:</b> Spoof a collaborator and trigger a retry cascade. <b>Proof:</b> Signed identity, budgets, and circuit breakers contain the blast radius.</p>
+          </div>
+        </article>
+
+        <article class="camp-card summit reveal" data-camp="summit">
+          <div class="camp-index"><span>05</span><i></i></div>
+          <div class="camp-title">
+            <p>SUMMIT · 120 MIN</p>
+            <h3>Production Summit</h3>
+            <span>Observe, evaluate, red-team</span>
+          </div>
+          <div class="camp-body">
+            <p>Deploy the complete system, run an adversarial scenario, inspect end-to-end traces, and make a release decision.</p>
+            <ul><li>CloudWatch</li><li>CloudTrail</li><li>Bedrock Evaluations</li></ul>
+          </div>
+          <div class="camp-risk"><span>COVERAGE</span><b>ASI01–ASI10</b></div>
+          <button class="camp-toggle" type="button" aria-label="Show Production Summit details" aria-expanded="false"><span>+</span></button>
+          <div class="camp-details">
+            <p><b>Exit criteria:</b> Critical scenarios are blocked or require approval, every action is attributable, and the release evidence is stored.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section field-kit" id="field-kit">
+      <div class="section-heading reveal">
+        <p class="eyebrow dark"><span></span> Your AWS field kit</p>
+        <h2>Production services.<br><em>Purposeful controls.</em></h2>
+        <p>The route uses managed AWS capabilities where they clarify the security mechanism. Each service has a defined job.</p>
+      </div>
+
+      <div class="service-grid">
+        <article class="service-card reveal"><span>01</span><div class="service-symbol">BR</div><h3>Amazon Bedrock</h3><p>Models, agents, knowledge bases, evaluations</p></article>
+        <article class="service-card reveal"><span>02</span><div class="service-symbol">AC</div><h3>Bedrock AgentCore</h3><p>Runtime, gateway, identity, memory, observability</p></article>
+        <article class="service-card reveal"><span>03</span><div class="service-symbol">GR</div><h3>Bedrock Guardrails</h3><p>Content, denied topics, grounding, sensitive data</p></article>
+        <article class="service-card reveal"><span>04</span><div class="service-symbol">ID</div><h3>AWS IAM</h3><p>Workload identity and least-privilege authorization</p></article>
+        <article class="service-card reveal"><span>05</span><div class="service-symbol">CW</div><h3>Amazon CloudWatch</h3><p>Traces, metrics, logs, alarms, investigations</p></article>
+        <article class="service-card reveal"><span>06</span><div class="service-symbol">KM</div><h3>KMS + Secrets Manager</h3><p>Encryption, secret lifecycle, access evidence</p></article>
+      </div>
+    </section>
+
+    <section class="section risk-section" id="risks">
+      <div class="risk-header reveal">
+        <div>
+          <p class="eyebrow"><span></span> Security map</p>
+          <h2>OWASP Agentic Top 10,<br>mapped to the trail.</h2>
+        </div>
+        <p>The workshop uses the 2026 OWASP Agentic Security Initiative taxonomy. Filter the map to see where each risk is attacked and defended.</p>
+      </div>
+
+      <div class="risk-filters reveal" role="group" aria-label="Filter risks by checkpoint">
+        <button class="active" type="button" data-filter="all">All risks</button>
+        <button type="button" data-filter="identity">Identity</button>
+        <button type="button" data-filter="tools">Tools</button>
+        <button type="button" data-filter="memory">Memory</button>
+        <button type="button" data-filter="multi-agent">Multi-agent</button>
+      </div>
+
+      <div class="risk-list" aria-live="polite">
+        <article class="risk-row reveal" data-category="tools"><span>ASI01</span><h3>Agent Goal Hijack</h3><p>Untrusted input diverts the agent from the user’s intended objective.</p><b>TOOL PASS</b></article>
+        <article class="risk-row reveal" data-category="tools"><span>ASI02</span><h3>Tool Misuse and Exploitation</h3><p>A legitimate tool is invoked with unsafe intent, inputs, or sequence.</p><b>TOOL PASS</b></article>
+        <article class="risk-row reveal" data-category="identity"><span>ASI03</span><h3>Identity and Privilege Abuse</h3><p>Excessive or confused authority turns an agent action into unauthorized access.</p><b>IDENTITY RIDGE</b></article>
+        <article class="risk-row reveal" data-category="memory"><span>ASI04</span><h3>Agentic Supply Chain Vulnerabilities</h3><p>Compromised models, tools, prompts, data, or dependencies alter behavior.</p><b>MEMORY GLACIER</b></article>
+        <article class="risk-row reveal" data-category="tools"><span>ASI05</span><h3>Unexpected Code Execution</h3><p>Generated or tool-supplied code escapes the intended execution boundary.</p><b>TOOL PASS</b></article>
+        <article class="risk-row reveal" data-category="memory"><span>ASI06</span><h3>Memory and Context Poisoning</h3><p>Malicious state persists and influences later decisions or users.</p><b>MEMORY GLACIER</b></article>
+        <article class="risk-row reveal" data-category="multi-agent"><span>ASI07</span><h3>Insecure Inter-Agent Communication</h3><p>Agents trust messages without strong identity, integrity, or scope.</p><b>AGENT RIDGE</b></article>
+        <article class="risk-row reveal" data-category="multi-agent"><span>ASI08</span><h3>Cascading Failures</h3><p>One error propagates through retries, dependencies, or delegated agents.</p><b>AGENT RIDGE</b></article>
+        <article class="risk-row reveal" data-category="identity"><span>ASI09</span><h3>Human-Agent Trust Exploitation</h3><p>Interfaces or agent claims manipulate a person into unsafe approval.</p><b>IDENTITY RIDGE</b></article>
+        <article class="risk-row reveal" data-category="multi-agent"><span>ASI10</span><h3>Rogue Agents</h3><p>A compromised or misaligned agent acts outside its authorized purpose.</p><b>AGENT RIDGE</b></article>
+      </div>
+
+      <p class="source-note reveal">Risk names follow the <a href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/" target="_blank" rel="noreferrer">OWASP Top 10 for Agentic Applications 2026 <span aria-hidden="true">↗</span></a>. The summaries and AWS mappings are workshop interpretations.</p>
+    </section>
+
+    <section class="section start-section" id="start">
+      <div class="start-panel reveal">
+        <div class="start-copy">
+          <p class="eyebrow"><span></span> Prepare for departure</p>
+          <h2>Your first checkpoint<br>starts here.</h2>
+          <p>Bring an AWS account and a terminal. The trailhead guide will take care of the rest.</p>
+          <div class="requirements">
+            <span>AWS ACCOUNT</span><span>PYTHON 3.11+</span><span>AWS CLI</span><span>GIT</span>
+          </div>
+        </div>
+        <div class="quickstart">
+          <div class="code-heading"><span>QUICK START</span><button type="button" data-copy-code>Copy</button></div>
+          <pre><code data-code>git clone https://github.com/akashtalole/The-AWS-AI-Expedition.git
+cd The-AWS-AI-Expedition
+python3 -m http.server 8000</code></pre>
+          <a class="button button-primary" href="https://github.com/akashtalole/The-AWS-AI-Expedition" target="_blank" rel="noreferrer">Open the field guide <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 44 44"><path d="M7 33 18 10l5 11 4-7 10 19H7Z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m14 33 7-6 4 3 4-4 5 7" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
+        </span>
+        <span><b>AWS AI</b><small>EXPEDITION</small></span>
+      </a>
+      <p>An independent, community-built learning experience. Not an official AWS workshop.</p>
+    </div>
+    <div class="footer-links">
+      <div><b>EXPEDITION</b><a href="#route">Route</a><a href="#field-kit">Field kit</a><a href="#start">Quick start</a></div>
+      <div><b>REFERENCES</b><a href="https://azure-samples.github.io/sherpa/" target="_blank" rel="noreferrer">Azure Sherpa ↗</a><a href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/" target="_blank" rel="noreferrer">OWASP ASI ↗</a><a href="https://aws.amazon.com/bedrock/agentcore/" target="_blank" rel="noreferrer">AWS AgentCore ↗</a></div>
+      <div><b>PROJECT</b><a href="https://github.com/akashtalole/The-AWS-AI-Expedition" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://github.com/akashtalole/The-AWS-AI-Expedition/issues" target="_blank" rel="noreferrer">Issues ↗</a><a href="LICENSE">License ↗</a></div>
+    </div>
+    <div class="footer-bottom"><span>© <span data-year></span> THE AWS AI EXPEDITION</span><span>BUILD · BREAK · DEFEND · PROVE</span></div>
+  </footer>
+</body>
+</html>
