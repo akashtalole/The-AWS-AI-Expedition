@@ -290,3 +290,30 @@ h1 em, h2 em { color: var(--orange); font-style: normal; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* Companion security guide promotion */
+.guide-promo { padding-top: 80px; padding-bottom: 80px; color: var(--cream); background: var(--cream); }
+.guide-promo-panel { position: relative; display: grid; grid-template-columns: 150px 1fr 260px; align-items: center; min-height: 360px; padding: 55px; overflow: hidden; background: var(--forest); }
+.guide-promo-panel::before { position: absolute; top: -260px; right: -140px; width: 620px; height: 620px; border: 1px solid rgba(255,173,25,.14); border-radius: 50%; box-shadow: inset 0 0 0 50px rgba(255,173,25,.025), inset 0 0 0 100px rgba(255,173,25,.02); content: ""; }
+.guide-promo-index, .guide-promo-copy, .guide-promo-actions { position: relative; z-index: 1; }
+.guide-promo-index { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; color: #8fa399; border-right: 1px solid rgba(255,255,255,.15); font-family: var(--font-mono); font-size: 8px; letter-spacing: .1em; }
+.guide-promo-index b { color: var(--orange); font-size: 10px; font-weight: 500; }
+.guide-promo-copy { padding: 0 50px; }
+.guide-promo-copy h2 { margin: 0; font-size: clamp(36px, 4vw, 56px); font-weight: 500; letter-spacing: -.055em; line-height: 1.08; }
+.guide-promo-copy p:last-child { max-width: 620px; margin: 23px 0 0; color: #b3c1b9; font-size: 12px; }
+.guide-promo-actions { display: grid; gap: 18px; }
+.guide-promo-actions > a:last-child { justify-self: start; color: #bdc9c2; border-bottom: 1px solid #7b9184; font-family: var(--font-mono); font-size: 9px; text-decoration: none; }
+
+@media (max-width: 1000px) {
+  .guide-promo-panel { grid-template-columns: 100px 1fr; }
+  .guide-promo-actions { grid-column: 2; margin: 30px 50px 0; }
+}
+
+@media (max-width: 700px) {
+  .guide-promo { padding-top: 55px; padding-bottom: 55px; }
+  .guide-promo-panel { grid-template-columns: 1fr; padding: 38px 25px; }
+  .guide-promo-index { align-self: auto; flex-direction: row; padding-bottom: 18px; border-right: 0; border-bottom: 1px solid rgba(255,255,255,.15); }
+  .guide-promo-copy { padding: 34px 0 0; }
+  .guide-promo-copy h2 { font-size: 38px; }
+  .guide-promo-actions { grid-column: 1; margin: 30px 0 0; }
+}
