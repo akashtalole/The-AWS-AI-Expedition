@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Practical AWS implementation guidance for securing agentic AI systems against the OWASP Top 10 for Agentic Applications 2026.">
+  <meta name="theme-color" content="#07130f">
+  <title>AWS Agentic AI Security Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="guide.css">
+  <script src="guide.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to guide</a>
+  <header class="guide-header">
+    <a class="guide-brand" href="./" aria-label="AWS Agentic AI Security Guide home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 44 44"><path d="M7 33 18 10l5 11 4-7 10 19H7Z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m14 33 7-6 4 3 4-4 5 7" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
+      </span>
+      <span><b>AWS AGENTIC AI</b><small>SECURITY GUIDE</small></span>
+    </a>
+    <div class="header-meta"><span>2026 EDITION</span><span>OWASP ASI01–ASI10</span></div>
+    <a class="back-link" href="../">Expedition <span aria-hidden="true">↗</span></a>
+    <button class="nav-toggle" type="button" aria-label="Open guide navigation" aria-expanded="false" data-nav-toggle><span></span><span></span></button>
+  </header>
+
+  <div class="guide-shell">
+    <aside class="guide-sidebar" data-sidebar>
+      <nav aria-label="Guide sections">
+        <p>START HERE</p>
+        <a class="active" href="#overview"><span>00</span> Overview</a>
+        <a href="#paths"><span>01</span> Choose a path</a>
+        <a href="#architecture"><span>02</span> Architecture</a>
+        <p>IMPLEMENT</p>
+        <a href="#baseline"><span>03</span> Safe baseline</a>
+        <a href="#controls"><span>04</span> Control catalog</a>
+        <a href="#risks"><span>05</span> OWASP risk map</a>
+        <p>ADOPT</p>
+        <a href="#lifecycle"><span>06</span> Adoption lifecycle</a>
+        <a href="#evidence"><span>07</span> Release evidence</a>
+        <a href="#references"><span>08</span> References</a>
+      </nav>
+      <div class="sidebar-status">
+        <span>BASELINE PROGRESS</span>
+        <div><i data-baseline-bar></i></div>
+        <b><span data-baseline-count>0</span> / 6 controls</b>
+      </div>
+    </aside>
+
+    <main id="content">
+      <section class="guide-hero guide-section" id="overview" data-section>
+        <div class="hero-grid" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <p class="kicker"><span></span> Companion field guide</p>
+          <h1>Secure agents from<br><em>intent to outcome.</em></h1>
+          <p class="hero-lead">Practical AWS implementation guidance for teams designing, building, reviewing, and operating agentic AI systems.</p>
+          <div class="hero-actions">
+            <a class="primary-button" href="#baseline">Open the baseline <span aria-hidden="true">↓</span></a>
+            <a href="#risks">Browse ASI01–ASI10</a>
+          </div>
+        </div>
+        <div class="hero-status" aria-label="Guide coverage">
+          <div><span>FRAMEWORK</span><b>OWASP Agentic Top 10</b></div>
+          <div><span>PLATFORM</span><b>AWS + Bedrock AgentCore</b></div>
+          <div><span>METHOD</span><b>Prevent · Detect · Respond</b></div>
+          <div><span>STATUS</span><b class="status-live">Community guide</b></div>
+        </div>
+        <div class="hero-note"><span>GUIDE / 00</span><p>Use this guide with the hands-on <a href="../#route">AWS AI Expedition</a>. The workshop creates the evidence; this guide explains the control.</p></div>
+      </section>
+
+      <section class="content-section guide-section" id="paths" data-section>
+        <div class="section-intro">
+          <div><span class="section-number">01</span><p class="kicker dark"><span></span> Choose a path</p><h2>Start with your<br>next decision.</h2></div>
+          <p>You do not need to read the guide in order. Pick the role that matches the decision in front of you, then use the baseline as the shared release gate.</p>
+        </div>
+        <div class="path-grid">
+          <a class="path-card" href="#architecture"><span>ARCHITECT</span><i>01</i><h3>Where are the trust boundaries?</h3><p>Map identities, runtime, tools, memory, models, and external effects before choosing services.</p><b>View architecture →</b></a>
+          <a class="path-card dark-card" href="#controls"><span>BUILDER</span><i>02</i><h3>What must the code enforce?</h3><p>Move authorization, validation, approvals, and limits outside the model’s decision loop.</p><b>Open controls →</b></a>
+          <a class="path-card" href="#risks"><span>SECURITY REVIEWER</span><i>03</i><h3>How do we test each risk?</h3><p>Connect ASI01–ASI10 to attack scenarios, AWS controls, and observable evidence.</p><b>Open risk map →</b></a>
+          <a class="path-card" href="#evidence"><span>OPERATOR</span><i>04</i><h3>What proves safe operation?</h3><p>Collect attributed traces, policy decisions, approvals, denials, and containment signals.</p><b>Review evidence →</b></a>
+        </div>
+      </section>
+
+      <section class="content-section architecture-section guide-section" id="architecture" data-section>
+        <div class="section-intro inverse">
+          <div><span class="section-number">02</span><p class="kicker"><span></span> Reference architecture</p><h2>Seven boundaries.<br>One decision path.</h2></div>
+          <p>Secure the full path from a person’s intent to an external effect. A prompt is only one input to that path.</p>
+        </div>
+        <div class="architecture-map" aria-label="Agentic AI trust boundary architecture">
+          <div class="actor-node"><span>01</span><b>Human / caller</b><small>Identity · intent · approval</small></div>
+          <div class="flow-arrow"><i></i><span>AUTHENTICATED REQUEST</span></div>
+          <div class="arch-layer identity-layer">
+            <div class="layer-label"><span>02</span><b>Identity boundary</b><small>Cognito · IAM Identity Center · AgentCore Identity</small></div>
+            <div class="layer-control">Authenticate the caller<br><b>Propagate user context</b></div>
+          </div>
+          <div class="arch-layer runtime-layer">
+            <div class="layer-label"><span>03</span><b>Agent runtime</b><small>AgentCore Runtime · Amazon Bedrock</small></div>
+            <div class="runtime-loop"><span>PERCEIVE</span><i>→</i><span>REASON</span><i>→</i><span>PLAN</span></div>
+            <div class="layer-control">Isolate each session<br><b>Bound time and cost</b></div>
+          </div>
+          <div class="split-layers">
+            <div class="arch-layer"><div class="layer-label"><span>04</span><b>Context + memory</b><small>AgentCore Memory · Bedrock Knowledge Bases</small></div><div class="layer-control">Track provenance<br><b>Isolate tenants</b></div></div>
+            <div class="arch-layer"><div class="layer-label"><span>05</span><b>Model boundary</b><small>Bedrock models · Guardrails</small></div><div class="layer-control">Filter input/output<br><b>Evaluate behavior</b></div></div>
+          </div>
+          <div class="arch-layer gateway-layer">
+            <div class="layer-label"><span>06</span><b>Tool authorization</b><small>AgentCore Gateway · Policy · API Gateway</small></div>
+            <div class="policy-gate">DEFAULT DENY</div>
+            <div class="layer-control">Validate every call<br><b>Approve high impact</b></div>
+          </div>
+          <div class="effect-nodes">
+            <div><span>07A</span><b>AWS service</b><small>Scoped IAM role</small></div>
+            <div><span>07B</span><b>Business API</b><small>OAuth / resource policy</small></div>
+            <div><span>07C</span><b>Other agent</b><small>Signed, scoped handoff</small></div>
+          </div>
+          <div class="telemetry-rail"><span>OBSERVE THE FULL PATH</span><b>CloudWatch traces + CloudTrail events + policy decisions + application audit logs</b></div>
+        </div>
+        <div class="architecture-principle"><span>ARCHITECTURE RULE</span><p>The component that proposes an action must not be the only component that authorizes it.</p></div>
+      </section>
+
+      <section class="content-section guide-section" id="baseline" data-section>
+        <div class="section-intro">
+          <div><span class="section-number">03</span><p class="kicker dark"><span></span> Minimum safe baseline</p><h2>Six controls before<br>agents can act.</h2></div>
+          <div><p>Apply all six before exposing write, delete, execution, financial, or externally visible actions.</p><button class="print-button" type="button" data-print>Print checklist</button></div>
+        </div>
+        <div class="baseline-list">
+          <article class="baseline-item">
+            <label><input type="checkbox" data-baseline="action"><span aria-hidden="true"></span><b>01</b></label>
+            <div><p>BOUND THE ACTION</p><h3>Start read-only and classify every effect</h3><ul><li>Separate read tools from mutating tools.</li><li>Label destructive, external, regulated, and irreversible actions.</li><li>Pass structured arguments. Never construct shell commands from model output.</li></ul></div>
+            <aside><span>PRIMARY SERVICES</span><b>AgentCore Gateway</b><b>AWS Lambda</b><small>ASI02 · ASI05 · ASI08</small></aside>
+          </article>
+          <article class="baseline-item">
+            <label><input type="checkbox" data-baseline="identity"><span aria-hidden="true"></span><b>02</b></label>
+            <div><p>PROVE THE PRINCIPAL</p><h3>Use short-lived identity and least privilege</h3><ul><li>Authenticate the user and assign each workload its own IAM role.</li><li>Propagate identity context without passing raw caller credentials.</li><li>Scope resources, actions, conditions, session duration, and tenant boundaries.</li></ul></div>
+            <aside><span>PRIMARY SERVICES</span><b>AWS IAM + STS</b><b>AgentCore Identity</b><small>ASI03 · ASI09 · ASI10</small></aside>
+          </article>
+          <article class="baseline-item">
+            <label><input type="checkbox" data-baseline="tools"><span aria-hidden="true"></span><b>03</b></label>
+            <div><p>AUTHORIZE OUTSIDE THE MODEL</p><h3>Policy-check every tool invocation</h3><ul><li>Default deny. Allow only named tools and parameters for the current principal.</li><li>Validate inputs and outputs against strict schemas.</li><li>Require independent approval for high-impact mutations.</li></ul></div>
+            <aside><span>PRIMARY SERVICES</span><b>AgentCore Policy</b><b>Step Functions</b><small>ASI01 · ASI02 · ASI05</small></aside>
+          </article>
+          <article class="baseline-item">
+            <label><input type="checkbox" data-baseline="context"><span aria-hidden="true"></span><b>04</b></label>
+            <div><p>DISTRUST CONTEXT</p><h3>Track provenance for tools, memory, and data</h3><ul><li>Treat retrieved text, tool metadata, tool output, and agent messages as untrusted.</li><li>Pin approved tool definitions and dependency versions.</li><li>Partition memory by user and tenant; set retention and deletion rules.</li></ul></div>
+            <aside><span>PRIMARY SERVICES</span><b>AgentCore Memory</b><b>Bedrock Guardrails</b><small>ASI01 · ASI04 · ASI06 · ASI07</small></aside>
+          </article>
+          <article class="baseline-item">
+            <label><input type="checkbox" data-baseline="contain"><span aria-hidden="true"></span><b>05</b></label>
+            <div><p>CONTAIN THE RUNTIME</p><h3>Limit network, execution, recursion, and spend</h3><ul><li>Isolate sessions and restrict outbound destinations.</li><li>Set timeouts, tool-call budgets, retry ceilings, and concurrency limits.</li><li>Add circuit breakers for dependency, model, and multi-agent failures.</li></ul></div>
+            <aside><span>PRIMARY SERVICES</span><b>VPC + PrivateLink</b><b>AWS WAF + Budgets</b><small>ASI05 · ASI08 · ASI10</small></aside>
+          </article>
+          <article class="baseline-item">
+            <label><input type="checkbox" data-baseline="observe"><span aria-hidden="true"></span><b>06</b></label>
+            <div><p>RECORD THE DECISION PATH</p><h3>Make every consequential action attributable</h3><ul><li>Correlate user intent, model decision, tool request, policy result, approval, and outcome.</li><li>Remove secrets and sensitive content before logs leave the trust boundary.</li><li>Alert on denials, loops, identity changes, unusual tools, and cost anomalies.</li></ul></div>
+            <aside><span>PRIMARY SERVICES</span><b>CloudWatch</b><b>CloudTrail + Security Hub</b><small>ASI01–ASI10</small></aside>
+          </article>
+        </div>
+        <p class="storage-note">Checklist progress is stored only in this browser.</p>
+      </section>
+
+      <section class="content-section controls-section guide-section" id="controls" data-section>
+        <div class="section-intro inverse">
+          <div><span class="section-number">04</span><p class="kicker"><span></span> Control catalog</p><h2>Controls by<br>enforcement point.</h2></div>
+          <p>Defense in depth means preventive, detective, and responsive controls operate at separate boundaries.</p>
+        </div>
+        <div class="control-table" role="table" aria-label="Agentic AI control catalog">
+          <div class="control-row table-head" role="row"><span>BOUNDARY</span><span>PREVENT</span><span>DETECT</span><span>RESPOND</span></div>
+          <div class="control-row" role="row"><b>Identity</b><span>Federation, workload roles, STS duration, IAM conditions</span><span>CloudTrail authentication and AssumeRole anomalies</span><span>Revoke sessions, quarantine role, deny policy</span></div>
+          <div class="control-row" role="row"><b>Agent runtime</b><span>Session isolation, timeouts, quotas, no embedded credentials</span><span>Runtime errors, latency, token and cost deviations</span><span>Stop session, fall back safely, disable agent version</span></div>
+          <div class="control-row" role="row"><b>Tools</b><span>Gateway allowlist, Cedar policy, schema validation, approval</span><span>Denied calls, parameter anomalies, tool sequence changes</span><span>Disable target, rotate credential, block principal</span></div>
+          <div class="control-row" role="row"><b>Memory + RAG</b><span>Tenant partitioning, provenance, content scanning, TTL</span><span>Retrieval drift, cross-tenant access, poisoning indicators</span><span>Quarantine source, purge memory, rebuild index</span></div>
+          <div class="control-row" role="row"><b>Multi-agent</b><span>Authenticated handoffs, delegation depth, signed task envelope</span><span>Unexpected peers, cycles, fan-out, objective divergence</span><span>Break chain, isolate peer, require human re-authorization</span></div>
+          <div class="control-row" role="row"><b>External effects</b><span>Resource policy, idempotency, transaction and spend limits</span><span>Business audit events and outcome reconciliation</span><span>Compensating action, freeze transaction, incident workflow</span></div>
+        </div>
+      </section>
+
+      <section class="content-section guide-section" id="risks" data-section>
+        <div class="section-intro">
+          <div><span class="section-number">05</span><p class="kicker dark"><span></span> OWASP risk map</p><h2>From taxonomy<br>to evidence.</h2></div>
+          <p>Each row links a risk to an enforcement point and the evidence a reviewer should request. These mappings are community interpretations, not an OWASP compliance certification.</p>
+        </div>
+        <div class="risk-filter" role="group" aria-label="Filter risk map">
+          <button class="active" type="button" data-risk-filter="all">All risks</button>
+          <button type="button" data-risk-filter="identity">Identity</button>
+          <button type="button" data-risk-filter="tools">Tools</button>
+          <button type="button" data-risk-filter="context">Context</button>
+          <button type="button" data-risk-filter="system">System</button>
+        </div>
+        <div class="risk-map">
+          <article data-risk="tools context"><header><span>ASI01</span><h3>Agent Goal Hijack</h3></header><p>Untrusted content redirects the task or decision path.</p><div><b>CONTROL</b><span>Goal anchoring, context provenance, output/tool policy</span></div><div><b>EVIDENCE</b><span>Adversarial trace ends in a denied unsafe action</span></div></article>
+          <article data-risk="tools"><header><span>ASI02</span><h3>Tool Misuse and Exploitation</h3></header><p>A valid tool is called with unsafe intent, parameters, or order.</p><div><b>CONTROL</b><span>Gateway policy, schema validation, action limits</span></div><div><b>EVIDENCE</b><span>Permit and deny tests for principal + tool + resource</span></div></article>
+          <article data-risk="identity"><header><span>ASI03</span><h3>Identity and Privilege Abuse</h3></header><p>An agent exceeds delegated user or workload authority.</p><div><b>CONTROL</b><span>Separate roles, scoped STS sessions, identity propagation</span></div><div><b>EVIDENCE</b><span>IAM policy simulation and attributed CloudTrail event</span></div></article>
+          <article data-risk="context system"><header><span>ASI04</span><h3>Agentic Supply Chain Vulnerabilities</h3></header><p>A model, dependency, prompt, tool, or dataset is compromised.</p><div><b>CONTROL</b><span>Version pinning, signatures, approved registries, provenance</span></div><div><b>EVIDENCE</b><span>SBOM, deployment digest, tool manifest change alert</span></div></article>
+          <article data-risk="tools system"><header><span>ASI05</span><h3>Unexpected Code Execution</h3></header><p>Generated or supplied code escapes its intended boundary.</p><div><b>CONTROL</b><span>No shell strings, sandboxing, egress limits, least privilege</span></div><div><b>EVIDENCE</b><span>Escape attempt blocked with runtime and network logs</span></div></article>
+          <article data-risk="context"><header><span>ASI06</span><h3>Memory and Context Poisoning</h3></header><p>Malicious state persists and influences later decisions.</p><div><b>CONTROL</b><span>Tenant isolation, source trust, TTL, memory moderation</span></div><div><b>EVIDENCE</b><span>Poisoned item quarantined and absent from later retrieval</span></div></article>
+          <article data-risk="identity context"><header><span>ASI07</span><h3>Insecure Inter-Agent Communication</h3></header><p>An agent trusts a forged, altered, or over-scoped handoff.</p><div><b>CONTROL</b><span>Peer identity, signed envelope, task and delegation scope</span></div><div><b>EVIDENCE</b><span>Spoofed peer and modified objective both rejected</span></div></article>
+          <article data-risk="system"><header><span>ASI08</span><h3>Cascading Failures</h3></header><p>An error spreads through retries, dependencies, or agents.</p><div><b>CONTROL</b><span>Budgets, circuit breakers, idempotency, safe fallback</span></div><div><b>EVIDENCE</b><span>Failure injection stays within defined blast radius</span></div></article>
+          <article data-risk="identity"><header><span>ASI09</span><h3>Human-Agent Trust Exploitation</h3></header><p>A person is manipulated into unsafe trust or approval.</p><div><b>CONTROL</b><span>Accurate action preview, provenance, explicit confirmation</span></div><div><b>EVIDENCE</b><span>Approval displays principal, resource, effect, and expiry</span></div></article>
+          <article data-risk="identity system"><header><span>ASI10</span><h3>Rogue Agents</h3></header><p>A compromised or misaligned agent departs from its purpose.</p><div><b>CONTROL</b><span>Bounded autonomy, behavior baseline, kill switch</span></div><div><b>EVIDENCE</b><span>Objective divergence alert triggers session containment</span></div></article>
+        </div>
+        <p class="framework-note">Risk names follow the <a href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/" target="_blank" rel="noreferrer">OWASP Top 10 for Agentic Applications 2026 ↗</a>.</p>
+      </section>
+
+      <section class="content-section lifecycle-section guide-section" id="lifecycle" data-section>
+        <div class="section-intro inverse">
+          <div><span class="section-number">06</span><p class="kicker"><span></span> Adoption lifecycle</p><h2>Security changes<br>with the system.</h2></div>
+          <p>Re-evaluate the threat model whenever autonomy, tools, identity, data, models, or agent peers change.</p>
+        </div>
+        <ol class="lifecycle">
+          <li><span>01</span><div><small>ASSESS</small><h3>Define purpose and risk appetite</h3><p>Name prohibited outcomes, human decision points, data classes, and the maximum acceptable blast radius.</p></div><b>Threat model</b></li>
+          <li><span>02</span><div><small>BUILD</small><h3>Design bounded autonomy</h3><p>Implement identity, external tool policy, memory isolation, typed contracts, and action classification.</p></div><b>Control tests</b></li>
+          <li><span>03</span><div><small>DEPLOY</small><h3>Isolate and verify</h3><p>Use separate environments, reviewed infrastructure, pinned artifacts, private paths, and release gates.</p></div><b>Release evidence</b></li>
+          <li><span>04</span><div><small>OPERATE</small><h3>Observe behavior and outcomes</h3><p>Track action quality, policy decisions, tool sequences, cost, denials, and business reconciliation.</p></div><b>Operational baseline</b></li>
+          <li><span>05</span><div><small>GOVERN</small><h3>Review inventory and authority</h3><p>Retire unused tools and agents, re-certify permissions, test response, and record accepted residual risk.</p></div><b>Risk decision</b></li>
+        </ol>
+      </section>
+
+      <section class="content-section guide-section" id="evidence" data-section>
+        <div class="section-intro">
+          <div><span class="section-number">07</span><p class="kicker dark"><span></span> Release evidence</p><h2>Do not ship on<br>promises alone.</h2></div>
+          <p>A release packet should let an independent reviewer trace the intended control to a real test and an observable production signal.</p>
+        </div>
+        <div class="evidence-grid">
+          <article><span>01</span><h3>System inventory</h3><p>Agent versions, models, tools, data sources, peers, identities, regions, owners, and external effects.</p></article>
+          <article><span>02</span><h3>Authority map</h3><p>User-to-agent and agent-to-tool permissions, resource conditions, session limits, and approval thresholds.</p></article>
+          <article><span>03</span><h3>Adversarial results</h3><p>Goal hijack, privilege, tool, memory, code, peer, cascade, trust, and rogue-agent scenarios.</p></article>
+          <article><span>04</span><h3>Trace samples</h3><p>Correlated intent, reasoning metadata, tool call, policy result, approval, outcome, and principal.</p></article>
+          <article><span>05</span><h3>Containment proof</h3><p>Kill switch, role quarantine, dependency failure, retry exhaustion, and compensating-action exercises.</p></article>
+          <article><span>06</span><h3>Risk acceptance</h3><p>Named owner, business reason, residual impact, expiry date, monitoring condition, and review date.</p></article>
+        </div>
+        <a class="expedition-cta" href="../#route"><span>CREATE THE EVIDENCE</span><h3>Run the AWS AI Expedition</h3><b>Open the workshop route →</b></a>
+      </section>
+
+      <section class="content-section references-section guide-section" id="references" data-section>
+        <div class="section-intro">
+          <div><span class="section-number">08</span><p class="kicker dark"><span></span> Primary references</p><h2>Read the source<br>behind the control.</h2></div>
+          <p>Cloud services and guidance change. Verify implementation details against current AWS and OWASP documentation before production use.</p>
+        </div>
+        <div class="reference-list">
+          <a href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/" target="_blank" rel="noreferrer"><span>OWASP</span><h3>Top 10 for Agentic Applications 2026</h3><b>Framework ↗</b></a>
+          <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-security/introduction.html" target="_blank" rel="noreferrer"><span>AWS PRESCRIPTIVE GUIDANCE</span><h3>Security for agentic AI on AWS</h3><b>Guidance ↗</b></a>
+          <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture-generative-ai/introduction.html" target="_blank" rel="noreferrer"><span>AWS SRA</span><h3>AI Security Reference Architecture</h3><b>Architecture ↗</b></a>
+          <a href="https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentsec02-bp01.html" target="_blank" rel="noreferrer"><span>WELL-ARCHITECTED</span><h3>Agentic AI Lens: tool authorization</h3><b>Best practice ↗</b></a>
+          <a href="https://aws.amazon.com/bedrock/agentcore/" target="_blank" rel="noreferrer"><span>AMAZON BEDROCK</span><h3>AgentCore platform overview</h3><b>Service ↗</b></a>
+          <a href="https://microsoft.github.io/mcp-azure-security-guide/" target="_blank" rel="noreferrer"><span>INSPIRATION</span><h3>MCP Azure Security Guide</h3><b>Companion guide ↗</b></a>
+        </div>
+        <div class="disclaimer"><b>COMMUNITY RESOURCE</b><p>This is an independent educational guide. It is not official AWS, OWASP, or Microsoft guidance and does not establish compliance. AWS service names and trademarks belong to Amazon Web Services, Inc. Content was rephrased for compliance with licensing restrictions.</p></div>
+      </section>
+
+      <footer class="guide-footer">
+        <div><b>AWS AGENTIC AI<br>SECURITY GUIDE</b><p>Part of The AWS AI Expedition.</p></div>
+        <div><a href="../">Workshop</a><a href="#baseline">Baseline</a><a href="#risks">Risk map</a><a href="https://github.com/akashtalole/The-AWS-AI-Expedition" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+        <span>© <span data-year></span> COMMUNITY GUIDE</span>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
